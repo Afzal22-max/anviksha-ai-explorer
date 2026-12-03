@@ -1,0 +1,1610 @@
+ANVIKSHA AI (SchoolOS-AI) — COMPLETE JUDGE DEMO AND PRESENTATION GUIDE
+=======================================================
+
+This is the combined replacement for JUDGE-DEMO-GUIDE.txt and
+JUDGE-PRESENTATION-GUIDE.txt. It is aligned with the public homepage and
+public/user-guide.html: visitors can explore seven role-specific sign-in paths,
+including School Office code verification, learn first steps, review AI/privacy
+notes, and start a school registration request. Inside the existing application, all 15 AI & Smart Features modules
+are centrally accessible to administrators. Navigation can still be hidden by
+Feature Control, and users see only records their account may access. Treat
+anything needing credentials, host services, camera permissions, or another
+live participant as setup-dependent until actually demonstrated. The product
+was first developed and released as SchoolOS-AI; the title above shows its
+current brand.
+
+This guide covers the seven standard role portals (Administrator, Regional
+Office, Principal, Teacher, Student, Parent and School Office), plus the
+separate official School Store manager and the restricted Project Guide
+workspace. The feature inventory below follows the current portal feature
+catalogue. A feature may be hidden by administrator Feature Control, require a
+school/class assignment, or need an external service or hardware setup; use
+the signed-in portal's visible navigation and the setup notes rather than
+assuming every deployment has every integration enabled. For laptop/phone
+access over the current Tailscale link, see
+MOBILE-LAPTOP-WEB-ACCESS-GUIDE.txt.
+
+CONTENTS
+--------
+  1. Run the local demo and sign in
+  2. Presentation script and recommended walkthrough
+  3. Feature guide for all seven portals
+  4. Cross-portal features and how data moves
+  5. Setup-dependent features and honest demo notes
+  6. Judge questions and answers
+  7. Privacy, security and reset notes
+  8. Additive judge showcase records
+
+1. RUN THE LOCAL DEMO AND SIGN IN
+---------------------------------
+From the project directory:
+  npm install
+  npm run dev
+Open http://localhost:3000. The first run may initialize the local SQLite
+database. The app uses the server-side database and protected upload folders;
+the browser is not the authoritative data store.
+
+The following fictional accounts are included by the demo reset. Select the
+matching portal role on the sign-in page and use the email as the login ID.
+The shared password shown here belongs only to the current demo reset:
+  GVOECy2ci_QsHPBMBPgF-_YdAF0enCxS
+
+Administrator:
+  judge.admin@schoolos.demo (usr_demo_admin_001)
+  admin@schoolos.demo (usr_admin_001)
+Regional Office, Demo Region (available after demo reset):
+  regional.kolkata@schoolos.demo (usr_regional_001)
+Principal:
+  principal@schoolos.demo (usr_principal_001)
+Vice Principal (signs in through the Principal portal with her own credentials):
+  viceprincipal@schoolos.demo (usr_viceprincipal_001)
+Teacher, Class 10:
+  teacher.math@schoolos.demo (usr_teacher_001)
+Teacher, Class 9:
+  teacher.english@schoolos.demo (usr_teacher_002)
+Project Guide (hidden portal, reached from the Regional Office sign-in):
+  arkopal0111@gmail.com (usr_guide_001)
+Student, Class 10 Section A:
+  student10@schoolos.demo (usr_student_010)
+Student, Class 9 Section A:
+  student9@schoolos.demo (usr_student_009)
+Student, Class 5 Section A:
+  student5@schoolos.demo (usr_student_005)
+Parent linked to Class 10 learner:
+  parent.alex@schoolos.demo (usr_parent_001)
+Parent linked to Class 9 learner:
+  parent.riley@schoolos.demo (usr_parent_002)
+
+TEN DEMO LEARNERS IN EVERY CLASS (Class 1 – Class 12)
+  The reset seed enrols exactly ten students in every class, each with a real
+  login account that uses the same shared demo password. This makes the
+  Students list, attendance, marks, class register and roll lists look complete
+  during a demonstration.
+    Class 10 / Class 9 / Class 5 already have the named learners listed above;
+    their remaining seats and every other class use the pattern below.
+    Email pattern: student.classNN.SS@schoolos.demo
+      NN = two-digit class number (01–12), SS = two-digit seat number (01–10).
+      Examples: student.class10.02@schoolos.demo (Class 10, seat 2),
+                student.class07.05@schoolos.demo (Class 7, seat 5),
+                student.class12.10@schoolos.demo (Class 12, seat 10).
+    All demo learners are in Section A. Every account belongs to SchoolOS Demo
+    Academy and is signed in through the Student portal.
+
+<!-- SCHOOL-OFFICE-DEMO-ACCOUNTS:START -->
+SCHOOL OFFICE DEMO SIGN-IN (70 role accounts)
+  School Code: ANVIKSHA-OFFICE-DEMO-2026
+  Choose School Office on the homepage, verify the School Code, then select the
+  listed department and role and sign in with that account email and shared password.
+  All demo School Office accounts belong to SchoolOS Demo Academy.
+
+  Accounts by department and role:
+  Administration — School Office Administrator
+    office.administration.school-office-administrator@schoolos.demo
+  Administration — Vice Principal
+    office.administration.vice-principal@schoolos.demo
+  Administration — Office Superintendent
+    office.administration.office-superintendent@schoolos.demo
+  Administration — Registrar
+    office.administration.registrar@schoolos.demo
+  Administration — Admission Officer
+    office.administration.admission-officer@schoolos.demo
+  Administration — Records Officer
+    office.administration.records-officer@schoolos.demo
+  Finance and Procurement — Accountant / Finance Officer
+    office.finance-procurement.accountant-finance-officer@schoolos.demo
+  Finance and Procurement — Cashier
+    office.finance-procurement.cashier@schoolos.demo
+  Finance and Procurement — Budget Officer
+    office.finance-procurement.budget-officer@schoolos.demo
+  Finance and Procurement — Procurement Officer
+    office.finance-procurement.procurement-officer@schoolos.demo
+  Finance and Procurement — Storekeeper
+    office.finance-procurement.storekeeper@schoolos.demo
+  Human Resources — HR Manager
+    office.human-resources.hr-manager@schoolos.demo
+  Human Resources — Payroll Officer
+    office.human-resources.payroll-officer@schoolos.demo
+  Human Resources — Staff Attendance Officer
+    office.human-resources.staff-attendance-officer@schoolos.demo
+  Human Resources — Leave Manager
+    office.human-resources.leave-manager@schoolos.demo
+  Academic Management — Academic Coordinator
+    office.academic-management.academic-coordinator@schoolos.demo
+  Academic Management — Head of Department
+    office.academic-management.head-of-department@schoolos.demo
+  Academic Management — Examination Controller
+    office.academic-management.examination-controller@schoolos.demo
+  Academic Management — Assessment Officer
+    office.academic-management.assessment-officer@schoolos.demo
+  Academic Management — Timetable Coordinator
+    office.academic-management.timetable-coordinator@schoolos.demo
+  Library — Head Librarian
+    office.library.head-librarian@schoolos.demo
+  Library — Assistant Librarian
+    office.library.assistant-librarian@schoolos.demo
+  Library — Digital Library Manager
+    office.library.digital-library-manager@schoolos.demo
+  Laboratory and Innovation — Science Lab Assistant
+    office.laboratory-innovation.science-lab-assistant@schoolos.demo
+  Laboratory and Innovation — Computer Lab Assistant
+    office.laboratory-innovation.computer-lab-assistant@schoolos.demo
+  Laboratory and Innovation — ATL Coordinator
+    office.laboratory-innovation.atl-coordinator@schoolos.demo
+  Laboratory and Innovation — Equipment Manager
+    office.laboratory-innovation.equipment-manager@schoolos.demo
+  Laboratory and Innovation — Robotics Coordinator
+    office.laboratory-innovation.robotics-coordinator@schoolos.demo
+  Laboratory and Innovation — Science Exhibition Coordinator
+    office.laboratory-innovation.science-exhibition-coordinator@schoolos.demo
+  Student Support — Counsellor
+    office.student-support.counsellor@schoolos.demo
+  Student Support — Special Educator
+    office.student-support.special-educator@schoolos.demo
+  Student Support — Career Guidance Officer
+    office.student-support.career-guidance-officer@schoolos.demo
+  Student Support — Student Welfare Officer
+    office.student-support.student-welfare-officer@schoolos.demo
+  Transport — Transport Manager
+    office.transport.transport-manager@schoolos.demo
+  Transport — Bus Driver
+    office.transport.bus-driver@schoolos.demo
+  Transport — Bus Attendant
+    office.transport.bus-attendant@schoolos.demo
+  Transport — Fleet Maintenance Officer
+    office.transport.fleet-maintenance-officer@schoolos.demo
+  Hostel and Health — Hostel Warden
+    office.hostel-health.hostel-warden@schoolos.demo
+  Hostel and Health — Hostel Assistant
+    office.hostel-health.hostel-assistant@schoolos.demo
+  Hostel and Health — School Nurse
+    office.hostel-health.school-nurse@schoolos.demo
+  Hostel and Health — Visiting Medical Officer
+    office.hostel-health.visiting-medical-officer@schoolos.demo
+  Security and Campus — Security Supervisor
+    office.security-campus.security-supervisor@schoolos.demo
+  Security and Campus — Gate Officer
+    office.security-campus.gate-officer@schoolos.demo
+  Security and Campus — Visitor Management Officer
+    office.security-campus.visitor-management-officer@schoolos.demo
+  Security and Campus — Maintenance Manager
+    office.security-campus.maintenance-manager@schoolos.demo
+  Security and Campus — Electrician / Technical Maintenance Staff
+    office.security-campus.electrician-technical-maintenance-staff@schoolos.demo
+  Security and Campus — Housekeeping Supervisor
+    office.security-campus.housekeeping-supervisor@schoolos.demo
+  Security and Campus — Campus Inventory Manager
+    office.security-campus.campus-inventory-manager@schoolos.demo
+  Food Services — Canteen Manager
+    office.food-services.canteen-manager@schoolos.demo
+  Food Services — Food Inventory Officer
+    office.food-services.food-inventory-officer@schoolos.demo
+  Sports and Activities — Physical Education Coordinator
+    office.sports-activities.physical-education-coordinator@schoolos.demo
+  Sports and Activities — Sports Equipment Manager
+    office.sports-activities.sports-equipment-manager@schoolos.demo
+  Sports and Activities — Team Coach
+    office.sports-activities.team-coach@schoolos.demo
+  Sports and Activities — NCC Coordinator
+    office.sports-activities.ncc-coordinator@schoolos.demo
+  Sports and Activities — Scouts and Guides Coordinator
+    office.sports-activities.scouts-and-guides-coordinator@schoolos.demo
+  Sports and Activities — Cultural Coordinator
+    office.sports-activities.cultural-coordinator@schoolos.demo
+  Sports and Activities — Event Manager
+    office.sports-activities.event-manager@schoolos.demo
+  Competitions and Achievements — Competition Manager
+    office.competitions-achievements.competition-manager@schoolos.demo
+  Competitions and Achievements — Achievement Records Officer
+    office.competitions-achievements.achievement-records-officer@schoolos.demo
+  Competitions and Achievements — Volunteer Coordinator
+    office.competitions-achievements.volunteer-coordinator@schoolos.demo
+  Digital Operations — IT Administrator
+    office.digital-operations.it-administrator@schoolos.demo
+  Digital Operations — Technical Support Officer
+    office.digital-operations.technical-support-officer@schoolos.demo
+  Digital Operations — Data Manager
+    office.digital-operations.data-manager@schoolos.demo
+  Digital Operations — Website Content Manager
+    office.digital-operations.website-content-manager@schoolos.demo
+  Governance and Community — School Management Committee Member
+    office.governance-community.school-management-committee-member@schoolos.demo
+  Governance and Community — Alumni Coordinator
+    office.governance-community.alumni-coordinator@schoolos.demo
+  Governance and Community — Internal Auditor
+    office.governance-community.internal-auditor@schoolos.demo
+  Governance and Community — External Evaluator
+    office.governance-community.external-evaluator@schoolos.demo
+  Governance and Community — Guest Faculty Coordinator
+    office.governance-community.guest-faculty-coordinator@schoolos.demo
+  Governance and Community — Substitute Staff Coordinator
+    office.governance-community.substitute-staff-coordinator@schoolos.demo
+<!-- SCHOOL-OFFICE-DEMO-ACCOUNTS:END -->
+
+Demo passwords are generated by the reset and stored as scrypt hashes in the
+database; this local judge guide is the plaintext copy for this demo only. A
+reset changes the password and updates this guide. Never reuse these accounts
+or this password for real people, and do not place this file in public assets.
+The demo reset does not create a `/storeweb` manager. That separate account is
+created by the platform administrator from Admin > School Store > Official
+managers, using a distinct email and store-only password.
+
+ADMINISTRATOR SIGN-IN (MULTI-FACTOR) AND THE UNDER-DEVELOPMENT FACE NOTICE
+------------------------------------------------------------------------
+Administrator sign-in verifies the password and any enrolled security factors.
+If a passkey or hand-pattern lock is enrolled, it must be completed. The final
+verification step can use the enabled face flow or an emailed one-time code;
+when an authenticator app is enrolled, the administrator can choose its
+time-based code instead of email. A factor is only asked for when it has
+actually been registered.
+
+To use Google Authenticator on two phones, sign in as the administrator and
+open Admin > Security Centre > Authenticator app. Confirm the current
+administrator password to start setup. Scan the same QR code on both phones
+before entering a current six-digit code to confirm enrollment. Codes rotate
+every 30 seconds; either enrolled phone can generate a valid code. Keep the
+phones secured and do not share or publish the QR code or setup key. Replacing
+or removing the authenticator invalidates the old setup. If no authenticator
+is enrolled, the configured email code remains the final-step option.
+
+Live face capture is currently marked UNDER DEVELOPMENT: the camera check has a
+known problem that is being fixed. While it is paused the sign-in screen shows
+an editable notice instead of the camera. Selecting the notice's OK button
+finishes the sign-in, but only after the password and every other enabled factor
+above have already passed — OK does not authenticate anyone by itself and it
+never replaces the password. The camera is still one click away from the notice
+("Use live face capture camera instead") if you want to show it.
+
+Both outcomes are audited. Every attempt — the OK path, the camera path, a
+success and a blocked attempt — is written to Administrator > Security Centre >
+Admin Security & Login History with its exact date and time, sign-in status and
+the verification method used, and the configured administrator address receives
+the alert email through the configured provider (a captured photograph is
+attached when one exists).
+
+The notice heading, the notice message and the "OK may continue" switch are
+edited in Administrator > Security Centre > Administrator sign-in notice. They
+are stored in the settings table and read live by the sign-in screen, so a
+wording change appears on the very next sign-in with no rebuild. If OK-to-
+continue is switched off, the notice is still shown but an administrator must
+switch it back on before sign-in can be completed through it. Turn the first
+switch off to bring live face capture back; the wording is kept for later.
+
+THE HIDDEN PROJECT GUIDE PORTAL (OPENS FROM THE REGIONAL OFFICE SIGN-IN)
+-----------------------------------------------------------------------
+The Project Guide portal is deliberately discreet. It is not listed on the
+homepage and it cannot be reached by changing the address bar: the route
+refuses anyone who is not signed in as the guide, so guessing URLs shows
+nothing. The only doorway is the Regional Office sign-in page:
+
+  1. On the homepage choose the Regional Office sign-in, or open
+     http://localhost:3000/?portal=regional
+  2. Type 6 into the small, intentionally invisible field that sits below the
+     password box, and press Enter. The full phrase "no _____6____" also works,
+     in any spacing. Typing this reveals a page only — it authenticates nobody.
+  3. The separate Project Guide sign-in page opens. Enter the guide credentials
+     from the list above:
+       arkopal0111@gmail.com (usr_guide_001) + the shared demo password
+  4. Credentials are verified on the server against the project_guide_accounts
+     registry. A wrong email or password is rejected exactly like any other
+     sign-in, and a non-guide account is refused with 403.
+
+Inside, the Project Guide can:
+  - Follow a review progress summary — "x of 5 pages reviewed", how many need
+    attention and how many are still unchecked, with a progress bar.
+  - Filter the checklist with All pages / To check / Needs attention / Reviewed
+    chips, each showing a live count, so only the relevant pages are listed.
+  - Review & check published pages — open each live page (public home,
+    Regional Office sign-in, Student sign-in, Teacher sign-in, User guide),
+    write a short note, and record "Mark reviewed" or "Needs attention". The
+    page can only ever be one of that fixed list, and the decision, the note
+    and the exact time are stored and added to the activity log.
+  - Clear a recorded decision ("Clear decision") to return a page to the
+    "not checked" state and check it again.
+  - Copy summary — copies the whole checklist (status, notes and counts) as
+    plain text for a report, without exposing anything else.
+  - Keep mentor observations — add, edit and remove their own private notes
+    about the project. These stay inside the portal and every change is logged.
+  - Plan project work — create, edit, filter and delete private tasks and
+    milestones; set status, priority and due date, and review overdue or
+    completed work. Tasks are scoped to the signed-in guide and do not change
+    school records or grant school-administration permissions.
+  - See task-plan counters for overdue work, items due within seven days,
+    open high-priority items and overall completion percentage.
+  - Search task titles/details, filter by status or due window, and sort by
+    due date, priority or last update.
+  - Start from review-pages or project-feedback task templates, duplicate an
+    existing task as a new planned item, and export the currently visible task
+    list to CSV.
+  - Check due-soon and overdue labels directly on tasks and see character/word
+    counts while preparing profile text or a new observation.
+  - Preview the public Project Guide profile as text is edited, before saving.
+  - Search and sort private observations, copy an individual note, and export
+    the visible notes as a text file.
+  - Export the complete published-page review checklist, with statuses,
+    review notes and timestamps, to CSV.
+  - Edit the project description and the photograph of the Project Guide's own
+    public profile, which updates the Leadership & Project Mentorship section
+    on the homepage.
+  - View the approved project settings and read the full activity log of every
+    change made from the portal.
+It cannot read passwords, API keys or encryption secrets, cannot edit other
+pages, cannot administer the school, and is entirely separate from Regional
+Office permissions. To finish a demonstration, use Sign out.
+
+2. PRESENTATION SCRIPT AND RECOMMENDED WALKTHROUGH
+-------------------------------------------------
+
+One-minute opening:
+"Imagine a school day where a student can find the right class resource, a
+teacher can follow up on learning, and a parent can see information linked to
+their child—all in one connected school workspace. ANVIKSHA AI (SchoolOS-AI) brings those
+role-specific journeys together. I will show what works in this deployment,
+where AI can help, and where people and school approval remain essential."
+
+Three-to-five-minute visitor-first walkthrough:
+  1. Homepage: invite the audience to choose a role card. Show that each opens
+     the matching sign-in role, then point out the public user guide and school
+     registration path. Open the floating "Ask SchoolOS" helper and ask a
+     platform question to show the signed-out answer is limited to public
+     product guidance. Ask: "Which part of a school day would you want to
+     make easier?"
+  2. Student: follow one realistic journey—open a class resource, find an
+     assignment or quiz, then check personal attendance or marks. Open the
+     grouped Student Toolkit for practical study tools such as the focus timer,
+     math practice, flashcards, exam countdown or essay outline. These local
+     tools do not require an AI provider; try AI Study Tutor only if a provider
+     is configured and working.
+  3. Teacher: show assigned classes and one real workflow such as attendance,
+     marks, a resource or an assignment. Explain assignment-based access. If
+     AI is enabled, generate a draft and review it before use. To show newer
+     workflows, review parent-contact verification for an assigned student or
+     pair a supported RFID reader only when real classroom hardware is ready.
+  4. Parent: show the linked learner's available attendance, marks, homework
+     and progress. Emphasize that unrelated learners are not visible. If
+     configured, show the parent's contact-verification status and an order
+     belonging to that parent in School Store.
+  5. Principal and Regional Office: compare school-level coordination with
+     region-scoped oversight. Show the principal's parent-verification summary,
+     school work tools or school-scoped app options, then contrast the regional
+     schools, analytics and verification summary. Use fictional records only.
+  6. School Store: first, as the platform administrator, open Admin > School
+     Store > Official managers and create a separate account using the
+     manager's name, login email and unique store-only password. Share the
+     password securely. Sign out and sign in at `/storeweb` with that official
+     account to review orders across schools and update fulfillment or stock.
+     Then, as a principal, place a fictional reader or retail order and open
+     My school orders to review item details, payment state and fulfillment
+     updates. Use Refresh tracking after the official manager updates the
+     order. Never use a school principal account as the official manager.
+  7. Administrator: sign in as the administrator and let the audience watch the
+     factor chain complete — password, then either the editable under-
+     development face-capture notice and its OK button, or the live camera.
+     Open Admin Security & Login History immediately afterwards to show that
+     attempt recorded with its date, time, status and method. Then open AI &
+     Smart Features and show the 15 centrally accessible modules, Feature
+     Control and provider readiness. If configured, demonstrate Certificate &
+     Letter Management using an existing template: choose student and school,
+     review the filled fields/PDF, then explicitly approve before applying the
+     configured signature and issuing. Finish in Appearance to show full design
+     presets across the site and role portals, and in Leadership & Project
+     Mentorship to show that the public founder/guide section is editable.
+  8. Close by asking which role journey mattered most and invite visitors to
+     choose their role or request school onboarding from the homepage.
+
+Role-by-role shorter demo choices:
+  - Administrator: compare platform and school-level scope; open Feature
+    Control; review parent-contact verification counts; show Supabase status
+    without implying a migration; inspect the Explorer release/build status.
+  - Regional Office: open Regional schools and the Regional Command Centre,
+    then show region-limited Parent Verification Summary and a sourced
+    School Knowledge Brain result.
+  - Principal: inspect class/teacher assignments, marks, attendance and school
+    store tracking; open a school-scoped map/app option or review verification
+    status. Do not fulfill a store order as principal.
+  - Teacher: show assigned-class marks, attendance, assignments and materials;
+    optionally demonstrate parent-contact verification. The Wi-Fi/RFID
+    attendance workflow requires a real supported reader and cards.
+  - Student: open an issued certificate if one exists, a class resource, and a
+    short Student Toolkit activity such as Fraction Coach or Exam Countdown.
+    Student Toolkit entries are personal study tools, not school records.
+  - Parent: show only the explicitly linked learner's marks, attendance,
+    homework, verification status and family-facing materials/store features.
+  - School Office: sign in through School Office code verification, choose an
+    assigned department, start a template work item and move it through
+    planned, in progress and done. Use the demo role and fictional task details.
+
+For a six-to-eight-minute presentation, let an audience member choose the role
+journey, then follow the matching path above. Keep a short path ready:
+homepage role cards → student resource → teacher follow-up → parent view →
+administrator controls. Do not sign in to real learner accounts publicly.
+
+To prepare additional fictional records for the 15 centrally managed features,
+run this additive command from the project root:
+  npm run demo:showcase
+It adds 36 clearly marked [DEMO] records and acknowledgement examples to the
+dedicated SchoolOS Demo Academy. It can be run repeatedly: existing records are
+left unchanged and nothing is deleted or reset. The dedicated demo school and
+its fictional accounts must already exist. Run this only on a demo database;
+do not run it against a database containing real school data.
+
+For a genuine live video demonstration, sign in as the teacher and student in
+two separate browser profiles or devices. Permit camera and microphone access.
+The live class uses browser media/WebRTC; it is not a YouTube stream. A single
+browser session cannot demonstrate a second participant.
+
+Theme: "Artificial Intelligence for a Better Life"
+  - Access: role-specific learning and school tools are available in one web
+    application.
+  - Time: AI can help draft explanations, notes, quizzes and study plans.
+  - Human judgment: AI results are advisory. Teachers and authorized leaders
+    review content and own official decisions.
+  - Privacy: only use fictional demo information. The server applies account,
+    role, school, class and parent-child access checks to supported workflows.
+  - Honesty: a configured integration is not the same as a successful live
+    workflow. Demonstrate a real response before describing it as working.
+  - Engagement: ask visitors to choose the role or workflow most relevant to
+    them. Let the interface answer that question instead of presenting every
+    feature as a long list.
+
+3. FEATURE GUIDE FOR ALL SEVEN PORTALS
+------------------------------------
+The portal navigation is the left-side menu after sign-in. Select a feature
+there; the current screen opens in the main content area. Available entries
+may vary with role, school assignment and administrator Feature Control. Every
+signed-in portal also carries the floating "Ask SchoolOS" help assistant in the
+bottom corner; it answers platform questions using only that role's permitted
+knowledge scope (see section 4).
+
+PORTAL ACCESS AT A GLANCE
+  Administrator — platform-wide accounts, settings, school onboarding,
+    security and cross-school management.
+  Regional Office — oversight limited to the assigned region and the regional
+    user's permitted tools.
+  Principal — operational and academic management for the principal's own
+    approved school.
+  Teacher — teaching workflows limited by assigned classes, sections and
+    subjects.
+  Student — the signed-in student's own learning, school records and personal
+    study workspace.
+  Parent — learners explicitly linked to the signed-in parent and their
+    school's family-facing workflows.
+  School Office — a separately verified school and department assignment,
+    with a dedicated role workspace and department work items.
+The Project Guide and `/storeweb` manager are separate restricted workspaces,
+not additional standard role choices. A School Code, hidden Project Guide
+entry, or store URL is not a substitute for that workspace's account
+authentication.
+
+ADMINISTRATOR PORTAL
+--------------------
+Overview — Platform landing page and summarized activity. Use it to orient
+yourself before opening operational tools.
+AI & Smart Features — The administrator hub for all 15 modules below. Each
+enabled card opens the existing module page. Use Feature Control for
+role-specific access and AI & API Management to configure providers. A provider
+shown as configured/enabled is not necessarily reachable.
+Certificate & Letter Management — Choose an existing PDF template, student
+and school. Verified student/school/academic fields are filled from records;
+eligible text can be drafted with the configured AI provider. Review the
+generated text and PDF, then explicitly approve issuance. Only an approved
+issue can include the configured authorized signature image. The original
+template is preserved. Administrators can add further fillable PDF templates
+in this page and map their fields; importing a template does not overwrite an
+existing original. The uploaded certificate named "CERTIFICATE +" uses
+SchoolOS_AI_Certificate_with_Student_Name_Field.pdf and includes a mapped
+student_name field, so the selected student's name can be printed on it. If
+the page was already open before importing a template, refresh it and select
+"CERTIFICATE +" in Existing template. AI must not invent achievements,
+grades or dates.
+Appearance — Preview/apply one of six complete visual designs to the public
+website and role portal shells. Tune accent, typography, spacing/density and
+corners. Website Content & CMS / Live Web Editor manages supported copy,
+sections and layout. This is broader than changing a colour.
+AI & Smart Features modules (administrator access):
+  1. SchoolOS Command Centre — Role-aware guidance and operational drafts
+     from permitted context; suggestions do not approve or publish records.
+  2. AI Exam Readiness Predictor — Advisory signals from recorded assessment
+     evidence, not a guarantee of exam results.
+  3. Student Achievement Passport — Manage achievement records linked to a
+     student using verified evidence and authorized school context.
+  4. Adaptive Worksheet Studio — Create a manual worksheet or request an AI
+     draft; review and edit before staff publish it.
+  5. School Knowledge Brain — Search authorized notice and learning-resource
+     records. Results identify sources; uploaded file contents are not
+     automatically indexed or searched.
+  6. Smart Timetable Optimizer — Review suggested scheduling slots against
+     entered constraints; suggestions are not a conflict-free guarantee.
+  7. School Request and Approval Workflow — Review available school requests
+     and apply supported approval/rejection actions as an authorized user.
+  8. AI Lost-and-Found — Manage reports and suggested matches. Staff confirm
+     matches; a suggestion does not prove ownership.
+  9. Smart School Resource Manager — Record/review school resource inventory;
+     no physical sensors are connected by default.
+ 10. Project Lab and Research Journal — Maintain school/class project
+     milestones and research notes within the permitted workspace.
+ 11. Emergency Communication Mode — Prepare/manage in-app urgent messages.
+     SMS, email, push or phone delivery is not claimed unless separately
+     configured and verified.
+ 12. Parent Communication Translator — Draft translations of authorized
+     text; review names, dates, numbers and instructions before use.
+ 13. Intelligent Study Recovery Planner — Review recommendations based on
+     recorded assessment/quiz evidence; not a diagnosis or promise.
+ 14. Green Campus Intelligence — Record human-entered environmental
+     observations; sensors or automated measurement are not connected by
+     default.
+ 15. SchoolOS Trust and Security Centre — Review provider readiness,
+     authorized account summaries and available security/activity events.
+     Configuration does not itself verify availability or security.
+Auto Admin Mode — Review supported application diagnostics and recovery
+actions. It does not grant permission to bypass role checks or silently edit
+arbitrary project source. Follow the screen's checks and confirmation prompts.
+AI Command Centre — Role-aware operational guidance and drafts from permitted
+context. It provides suggestions; it does not approve or publish records.
+Live classes — Review/start supported class sessions and inspect the live
+class workflow where authorized.
+AI Alert Sound Manager — Administrator uploads, previews, saves, replaces and
+removes the three shared live-class alert sounds (drowsiness/look-away,
+face-not-detected/covered, and possible phone). Choose a file, preview it,
+then click Save sound to persist it. Teachers do not upload these shared sounds.
+Feature Control — Enable/disable supported built-in features for each standard
+portal role and School Office. Core recovery and security features remain
+available. Use School Office management separately for School Codes and
+department assignments.
+Portal feature manager — Create role-specific custom workspace pages. This
+configures portal content; it does not generate or deploy application code.
+Calendar — Publish/manage school events, holidays and exam dates; select the
+relevant approved school where the form asks for one.
+Forms — Create forms for an intended audience and review authorized responses.
+Meetings — Schedule eligible school meetings and use supported in-browser
+chat/video when participants are online.
+Portal analytics — View the summaries and counts made available to the
+administrator.
+Help requests — Review help requests submitted from signed-in portals.
+School Office management — Configure School Codes, enable school departments,
+assign existing school accounts to department roles, deactivate assignments,
+and review code/access history. School Office is a separate code-verified
+gateway; the code identifies the school but staff still sign in with their
+assigned account credentials. These settings are available from the
+administrator sidebar and the Overview quick actions.
+Parent Verification Summary — Review verification counts and, where allowed,
+filter records by school, class, section, status and date. The report
+distinguishes verified contacts, pending setup invitations and delivery
+failures. It does not prove a caller's identity or independently validate a
+parent's relationship to a student.
+Website Content & CMS — Edit supported public homepage text, blocks and
+sections. The page offers seven role routes, feature entry points, a user guide
+and school registration call to action. Preserve the administrator's saved
+Live Web Editor layout when adjusting copy or appearance.
+Live Web Editor — The visual editor inside Website Content & CMS. Select any
+section of the real website in the preview and edit its text, colours,
+typography, spacing and grid; changes publish to every visitor. The seven portal
+cards are editable here too: select the "Portal cards" section and rewrite each
+card's heading, description and highlight line. The role a card opens and its
+icon remain fixed.
+Mobile app & branding — Manage supported platform logos/branding and request
+an Android package build. APK creation depends on public URL, Android tooling,
+persistent storage and release signing configuration on the server.
+Explorer app download — Publish/test the platform-wide signed Android APK,
+request a server build when the host prerequisites are ready, copy/share
+download links, and review build status. An administrator may separately
+confirm and queue an announcement email to eligible active accounts; uploading
+an APK does not automatically email users. A school-specific build is scoped
+to that school and is not the public platform download. See Setup-dependent
+features before promising an APK.
+School map & location — Show the approved school's saved address and its
+configured map link. This is a location reference, not live vehicle, student
+or staff tracking.
+Supabase sync centre — Inspect configured Supabase connection and data-health
+checks. A successful connection/health check is not a SQLite migration, data
+sync or proof that the app now uses Supabase; the app's current database
+remains SQLite unless a separately implemented and verified migration changes
+that architecture.
+School branding controls — Set or review an individual school's logo and
+school-scoped portal appearance. These overrides affect that school's teacher,
+student and parent portal experience, not other schools. The platform
+administrator can manage school branding across approved schools; changing the
+global website/portal design may take precedence over or clear school
+overrides, as shown by the appearance controls.
+AI & API Management — Configure supported AI providers, role policies and
+optional integrations. Secret values are server-side; connection tests should
+be treated as successful only when they report success.
+AI Website Manager — Describe a requested source change in plain language.
+The server-side workflow inspects the project and presents proposed changes;
+review the proposal and confirm significant edits before applying. This is a
+privileged feature and must only be used on a deployment with authorized
+project-file access and backup/validation support. It cannot edit source files
+on a host that does not expose them to the application.
+Database connections — Configure/test the optional Supabase connection. The
+existing SQLite store remains in use unless a deliberate migration is carried
+out; a connection test alone does not migrate records or switch the app's
+database. Apply versioned SQL migrations and verify a real safe test record
+before claiming cloud data is active.
+Email & password audit — Review supported account-email and password events.
+Mailbox — Read and manage the connected school mailbox when configured.
+Email Centre — Use available email compose/history/reply workflows. Sending
+depends on configured provider and valid recipient data.
+Excel Bulk Onboarding — Import supported account rows in bulk and review the
+result. Check the generated accounts and distribute setup credentials safely.
+School registrations — Review submitted school details and protected evidence,
+compare the signed form with the submitted fields and verify via official
+contacts before approval. An AI or document check is a possible authenticity
+signal, not proof that a document is original.
+All Schools — Platform directory and management view of schools.
+Accounts — Create/manage accounts, reset credentials, suspend or restore
+accounts, and use available account-preview/impersonation functions. These
+actions are privileged and should be audited.
+Leaderboard — Review available learner/class recognition rankings.
+Notices — Publish or review school/platform notices and supported attachments.
+Complaints — Review and respond to authorized complaint threads.
+Account security — Manage the signed-in account's supported security options.
+Security Centre — The administrator's own security panel. It shows which sign-in
+factors are enabled and enrolled (passkey, camera pattern, live face capture),
+the recent security events, and Admin Security & Login History — the audit list
+of administrator sign-in attempts with their exact date and time, status and
+verification method, including attempts that were blocked. The "Administrator
+sign-in notice" card in this page edits the under-development live-face-capture
+notice described in section 1: pause or resume the camera check, rewrite the
+notice heading and message, allow or refuse OK-to-continue, and restore the
+default wording. Saving re-asks for the current administrator password, and the
+sign-in screen picks the new wording up immediately, with no rebuild.
+School Store — Manage the platform catalogue, payment settings and store orders.
+Open Official managers to create a separate SchoolOS-wide manager login with a
+unique email and store-only password of at least 12 characters. Only platform
+administrators can create, disable, or reset these accounts. Passwords are
+stored as salted hashes and cannot be viewed later; resetting a password or
+disabling access revokes existing manager sessions. The `/storeweb` manager
+can review and process cross-school orders, search/filter/export order records,
+verify permitted payments, maintain per-line packing checklists, record manual
+carrier/tracking and delivery milestones, and update retail stock, but cannot
+open staff accounts, school settings or payment credentials. This
+official role is not a school-issued principal or staff login and is not
+included in demo reset accounts.
+Leadership & Project Mentorship — Edit the public "The people behind ANVIKSHA AI (SchoolOS-AI)"
+section: the profile name, designation, biography, responsibilities and school
+line for the founder and for the project guide, plus an upload/replace control
+for each photograph, display order and a show/hide switch per profile. Uploaded
+photographs are stored outside the public web root and delivered through a
+protected route. The published section is intentionally medium-sized (150px
+portrait, 21px name) rather than oversized, and it stacks to a single column on
+narrow screens.
+Profile & photo — Update profile details and photo.
+Portal Guide — Administrator operational instructions are available inside
+the authenticated portal rather than in the public user guide.
+
+REGIONAL OFFICE PORTAL
+---------------------
+Overview — Regional landing page for the signed-in regional account.
+AI Command Centre — Regional guidance from available, region-scoped context;
+AI use depends on provider/policy configuration.
+Regional Command Centre — Regional oversight summaries and suggested follow-up.
+Regional schools — List schools in the account's assigned region. The region
+value must match school records; this is not unrestricted platform access.
+Portal analytics — Region-scoped counts/trends available to the account.
+Calendar — Review relevant school dates where available.
+Meetings — Coordinate eligible meetings with connected school contacts.
+Notices — Review/publish notices available to regional users.
+Portal Guide — Regional operational instructions are shown inside this
+authenticated portal for safety.
+Regional Office additional workspaces — Parent Verification Summary shows
+verification status only for schools/records the regional account is allowed
+to review; delivery status is an operational signal, not proof of identity.
+School Knowledge Brain searches authorized school notice and
+learning-resource descriptions with source records; it does not search
+arbitrary uploaded file contents. SchoolOS Command Centre accepts supported
+natural-language summaries/actions only after server permission checks and
+shows recent command history; a suggestion does not bypass regional scope or
+approve a school action. Regional schools and analytics remain scoped to the
+assigned region.
+
+PRINCIPAL PORTAL
+----------------
+Overview — School landing page and available school activity.
+AI Command Centre — School-leadership guidance from permitted school context.
+Live classes — See supported live-class workflows for the principal's school.
+Mobile app & branding — Set the school's logo and school-scoped portal
+appearance for the teacher, student and parent experience in that school.
+These changes do not affect other schools or the platform-wide site theme.
+Administrators can upload a signed ANVIKSHA AI (SchoolOS-AI) Explorer APK or request a
+server-signed build from Mobile App Links. Publishing a platform-wide APK
+updates the direct-download area on the public homepage and `/explorer`.
+Administrators may separately confirm and queue an announcement email to all
+active accounts with valid email addresses; upload does not send mail
+automatically. Delivery status and failures are shown in Mobile App Links and
+the Email Centre audit log. School-specific builds are not listed publicly.
+Calendar — Publish/review school days, holidays, exams and events.
+Forms — Create school forms and review authorized submissions.
+Meetings — Schedule eligible school meetings and use supported chat/video.
+Portal analytics — View school-scoped summaries.
+Excel Bulk Onboarding — Import supported school account rows in bulk.
+Staff & Teachers — Review/manage the school's staff directory.
+Students & Parents — Review/manage school learner and family records.
+Class & Section — Configure classes, sections and roll lists.
+Teaching assignments — Assign teachers to classes/sections/subjects; designate
+a class teacher. Class-teacher and subject assignments define teacher access. A
+class teacher is also registered as a substitute teacher for that class and for
+other classes. School Office can add further substitute cover from its office
+login (limited access; substitute rows only). In this demo the seeded coverage
+is: Class 10 — Casey Morgan (class teacher, Maths, Science, own-class substitute);
+Class 9 — Taylor Reed (class teacher, English, own-class substitute); plus
+substitute cover for Class 9 (Casey Morgan) and Class 11 (Taylor Reed). Class
+10 / Class 9 also have matching timetable lessons, so the timetable shows both
+normal periods and substitute cover.
+Vice Principal — Priya Menon signs in through this same Principal portal with
+her own credentials (viceprincipal@schoolos.demo) and receives school-scoped
+oversight. The Principal and Vice Principal are separate accounts on the same
+school; the platform records the Vice Principal's school position as
+vice-principal.
+Marks & Exams — Review school results; teachers enter marks for assigned
+classes/subjects. Principal view is for oversight, not teacher mark entry.
+Attendance Register — Review school attendance. Teachers record class
+attendance; the principal's register is a review view.
+Learning materials — Review learning resources available to the school.
+School Store — Browse items available to the principal, place retail or
+attendance-reader orders, and review the principal's own school orders. Each
+order shows its items, total, payment method/status and fulfillment state;
+Refresh tracking reloads the latest SchoolOS manager update and fulfillment
+note. When an official manager records packing or delivery, the principal can
+also see the carrier, tracking number, dispatch/delivery state, timestamps and
+delivery note for that order. Principals can see their school's reader devices and RFID cards after a
+confirmed reader order is provisioned. Principals cannot
+confirm or fulfill orders, change store-wide stock/settings, or create
+`/storeweb` accounts. Reader devices and cards provisioned for a confirmed
+order remain available in the school's Readers and RFID cards views.
+School — Maintain the principal's school profile/contact details.
+Notices — Publish/review school announcements.
+Mailbox — Use the school mailbox when configured.
+Email Centre — Use available school email workflows when configured.
+Questions — Review/respond to questions raised through school portals.
+Complaints — Review/respond to authorized complaint threads.
+Account security — Manage supported security settings.
+Profile & photo — Update profile details and photo.
+Portal Guide — Principal-specific operational instructions are inside the
+authenticated portal rather than the public guide.
+
+Parent Contact Verification — Review verification status and summary for
+authorized school contacts, including pending invitations and delivery
+problems. This is not caller identity verification.
+School map & location — Open the school's saved address/map link; it does not
+track buses, staff or students live.
+Explorer app download — Open the Explorer distribution workspace for the
+principal's school. A principal can request/share a school-scoped app build
+when the server build prerequisites are configured; platform-wide publishing
+and APK upload are administrator-only.
+Principal AI & Smart Features — Feature Control can expose these shared
+school-level tools to the principal. Their core descriptions are in the
+Administrator module list above; all operate within permitted school data:
+  - Exam Readiness — advisory review of recorded marks/quiz evidence.
+  - Student Achievement Passport — maintain and review student-linked
+    achievements and verification history.
+  - Adaptive Worksheet Studio — draft or manually create differentiated
+    worksheets for staff review.
+  - School Knowledge Brain — search permitted school notices and resource
+    descriptions with source records.
+  - Smart Timetable Optimizer — propose/check timetable slots against entered
+    teacher, room and class constraints.
+  - School Requests — submit/review supported requests with status history.
+  - AI Lost-and-Found — compare item descriptions; staff confirm a match.
+  - School Resource Manager — track manually entered inventory and allocations.
+  - Project Lab & Research Journal — coordinate school projects and dated
+    observations.
+  - Emergency Communications — publish urgent in-app notices and track
+    acknowledgements; external delivery is not automatic.
+  - Study Recovery Planner — suggest non-punitive revision steps from recorded
+    marks and quizzes.
+  - Green Campus — record and review manually entered environmental data.
+  - Parent Communication Translator — prepare a translation draft for human
+    review; it does not send the message.
+SchoolOS Command Centre provides permission-checked school summaries and
+supported actions with recent history; it does not replace principal review.
+
+TEACHER PORTAL
+--------------
+Overview — Teacher landing page and assigned-class highlights.
+AI Command Centre — Teaching guidance and drafts using permitted context.
+Calendar — Review school dates.
+Forms — Create supported class/school forms and review permitted responses.
+Meetings — Schedule/join eligible school meetings and use supported chat/video.
+Portal analytics — View available teacher/class summaries.
+Live classes — Start a class session for an assigned class. When a class card
+is scheduled/live, the teacher can turn AI monitoring on for that specific
+class. The monitoring panel shows student name, possible event type and
+timestamp, with a reminder for teacher review. Events are indicators, not
+proof of misconduct. Live class media uses browser camera/microphone and
+WebRTC; AI frame analysis can require a separate available camera stream and
+browser permission.
+Marks & Exams — Enter and manage marks for authorized assignments/classes.
+AI Quiz Generator — Draft quiz questions from teacher-supplied topics/text
+when an AI provider is enabled; review the draft before use.
+Class Attendance — Mark attendance for assigned classes.
+Homework & Assignments — Create work and review student submissions.
+Learning materials — Browse class learning resources.
+Upload resources — Share supported class documents, quizzes and video lessons.
+Notices — Read/publish notices available to the teacher.
+Leaderboard — Review learner/class recognition view where available.
+Questions — Respond to student questions.
+Complaints — Use authorized complaint conversations.
+Account security — Manage supported security settings.
+Profile & photo — Update profile details and photo.
+Parent Contact Verification — For students in assigned classes, search a
+student, add/review parent or guardian contact details, obtain consent, send an
+email verification code and review the contact's verification/audit status.
+Changed contact details must be verified again. This verifies control of the
+submitted email address only; it does not establish a caller's identity.
+School map & location — View the saved school address and map link; it is not
+live tracking.
+Attendance Machine — Register a Wi-Fi attendance reader for an assigned
+class/section, generate its device-only key, pair supported hardware, link RFID
+cards to learners and monitor reader/tap status. Taps write to the same class
+register used for manual attendance, with the configured late cutoff. The
+reader uses its own key, never the teacher's password. Real readers, network,
+firmware and card hardware are required; this is not a simulated tap demo.
+Teacher AI & Smart Features — When enabled in Feature Control, teachers can
+use the shared school tools within authorized classes/subjects: Exam Readiness
+(advisory assessment signals), Student Achievement Passport (student-linked
+achievement records and review), Adaptive Worksheet Studio (teacher-reviewed
+worksheet drafts), School Knowledge Brain (search authorized notices/resource
+descriptions), Smart Timetable Optimizer (checks entered constraints and
+proposes slots), School Requests (supported request submissions/reviews), AI
+Lost-and-Found (description-based possible matches requiring staff
+confirmation), School Resource Manager (manual inventory/allocation counts),
+Project Lab & Research Journal (class/school project milestones and
+observations), Emergency Communications (urgent in-app notices and
+acknowledgements), Study Recovery Planner (non-punitive suggestions from
+recorded academic evidence), Green Campus (manual environmental observations),
+and Parent Communication Translator (reviewable translation drafts).
+SchoolOS Command Centre adds permission-checked summaries and supported
+actions; none of these features independently makes official decisions.
+Portal Guide — Teacher-specific operational instructions are inside the
+authenticated portal.
+
+STUDENT PORTAL
+--------------
+Overview — Student landing page with class-specific items and a searchable
+directory of every enabled Student Portal feature and study tool.
+AI Chat Assistant — Ask study questions when a provider is configured.
+AI Analytics — Review supported analysis of the student's own available
+marks/attendance. Signals are estimates, not guarantees.
+Calendar — Review school dates.
+Forms — Complete forms assigned or published to the student.
+Meetings — Join eligible meetings.
+Portal analytics — View available personal/class summaries.
+Online classes — Join a teacher's active class for the student's class.
+My Marks — View the signed-in student's available results.
+AI Study Tutor — Request step-by-step explanations; check answers with class
+material or a teacher.
+AI Study Notes & Flashcards — Draft notes/flashcards from supplied material
+when an AI provider is configured.
+AI Timetable — Request a personal study-plan draft; check dates and workload.
+Learning materials & Quizzes — Open teacher-shared resources and complete
+supported quizzes. Quiz submissions are checked by the application.
+Learning games — Use the supported practice activities.
+Certificates & Letters — View/download approved school-issued documents
+belonging to the signed-in student. Drafts and other students' documents are
+not shown.
+School map & location — Open the approved school's saved address and map link;
+this is not a student location tracker.
+Shared Student Smart Features — If enabled, students may also see:
+  - Exam Readiness — advisory view based on their available recorded marks and
+    completed quizzes, not a guaranteed prediction.
+  - Student Achievement Passport — view/manage the student's permitted
+    achievement records and verification state; staff verification remains
+    authoritative.
+  - Adaptive Worksheet Studio — create or use a practice worksheet where
+    available; staff review/publishing controls remain role-limited.
+  - School Knowledge Brain — search permitted notice/resource descriptions
+    with source records, not arbitrary uploaded-file contents.
+  - School Requests — submit and follow supported school requests.
+  - Project Lab & Research Journal — view or contribute to permitted school
+    project work; shared records are not a private diary.
+  - Emergency Communications — read urgent in-app school messages and submit
+    acknowledgements where requested; no outside emergency service is called.
+  - Study Recovery Planner — use non-punitive revision suggestions based on
+    available marks and quiz evidence; it is not a diagnosis.
+The exact actions for these tools are limited by the student's role and school
+permissions, even when a navigation item is enabled.
+Student Toolkit — A grouped navigation section with 29 study-specific tools;
+the searchable Overview directory also links to all other enabled student
+features so they are easier to discover.
+The student role has 63 built-in navigation features when all are enabled;
+administrators can independently control student access in Feature Control.
+The 29 tools are: Revision Plan (weekly subject/day blocks), Focus Sessions
+(timer), Study Streaks (consecutive study days), Personal Goals (track
+completion), Math Practice Lab (arithmetic practice), Fraction Coach (simplify
+fractions), Unit Converter (common units), Science Formula Book (formula
+reference), Vocabulary Notebook (word/definition cards), Language Practice
+(phrase/meaning cards), Custom Flashcards (personal Q&A deck), Self-Quiz
+Builder (private practice questions), Reading Log (books/pages/time), Essay
+Outline Studio (argument and evidence outline), Creative Writing Prompts
+(temporary writing workspace), Project Milestones (personal project steps),
+Lab Observation Log (structured experiment record), Concept Map (connect
+ideas), Source Organizer (research links/notes), Career Explorer (example
+careers and skills), Wellbeing Check-in (non-medical reflection), Exam
+Countdown (days to entered exam dates), Subject Topic Tracker (revision
+progress), Daily Study Journal (private reflection), Reading Comprehension
+(sample passage and answer guide), Spelling & Vocabulary Drill (recall cards),
+Citation Builder (draft reference), Test Reflection (temporary next-step
+prompt) and Study Break Planner (focus/break list). See
+STUDENT-PORTAL-NEW-FEATURES.txt for the detailed behavior and saving notes.
+Some tools save a student's personal work in that browser; other activities
+are temporary and do not save. This toolkit is not a school record system, and
+browser-local work does not sync to teachers or other devices.
+Homework & Assignments — View assigned work and submit where enabled.
+My Attendance — View the student's attendance record.
+Study Clock & Goals — Use the personal study timer/goals.
+Leaderboard — Review available recognition ranking.
+Ask a teacher — Send a question through the school workflow.
+Complaints — Use the available school complaint channel.
+Account security — Manage supported security settings.
+Profile & photo — Update profile details and photo.
+Learning access aids — Students can adjust page/text size, spacing and font;
+choose contrast, dark or grayscale display; increase link/focus visibility;
+use cursor, motion and simplified-layout options; turn on a reading ruler;
+request browser speech; and use the caption-availability control and keyboard
+tips. These optional tools can support learners with different visual,
+reading, focus or hearing needs, including some CWSN learners. They do not
+replace a screen reader, live captions or an individualized education plan;
+browser and device support varies. Preferences are stored in that browser.
+
+PARENT PORTAL
+-------------
+Overview — Parent landing page and linked-learner highlights.
+AI Command Centre — Parent guidance using permitted, linked-learner context.
+SchoolOS Command Centre — Permission-checked natural-language summaries and
+supported commands based only on the linked learner/school context; review
+results and recent history rather than treating a response as an official
+decision.
+Calendar — Review school dates.
+Forms — Complete forms published to the parent audience.
+Meetings — Schedule/join eligible school meetings.
+Portal analytics — Review available family summaries.
+Linked learners — View student accounts explicitly linked to this parent.
+Contact verification — Review the status of parent contact information
+submitted for a linked learner, including whether the email address is
+verified and whether account setup remains pending. Verification proves
+control of the submitted email only, not a caller's identity or legal
+relationship.
+Online classes — Join/view class availability where the parent workflow allows.
+Child Marks — View marks for linked learners.
+Performance & progress — Review permitted progress summaries/trends.
+Child Attendance — View attendance for linked learners.
+Homework & Curriculum — Review class homework and curriculum information.
+Learning materials — Open materials made available to linked learners/families.
+School map & location — Open the approved school's saved address and map link;
+it does not show a child's live location.
+School Store — Browse available school retail items and place an order where
+the school catalogue/payment settings permit. Review only orders belonging to
+the signed-in account; parents cannot manage inventory or fulfill orders.
+AI Parenting & Study Tips — Request general study-support ideas when AI is
+configured. It does not diagnose health or wellbeing conditions.
+Parent Smart Features — If enabled, parents can see the shared Exam Readiness
+(advisory academic evidence), Student Achievement Passport (permitted linked
+learner achievements), School Knowledge Brain (authorized school notices and
+resource descriptions), School Requests (supported requests and status),
+AI Lost-and-Found (description-based suggestions requiring staff confirmation),
+School Resource Manager (permitted manual inventory information), Emergency
+Communications (urgent in-app school notices/acknowledgements), Study Recovery
+Planner (non-punitive academic revision suggestions), Green Campus (manual
+school environmental observations) and Parent Communication Translator
+(reviewable translation drafts). Access remains limited to the parent's linked
+learner/school; translation does not send a message automatically.
+Leaderboard — Review available recognition information.
+Messages — Communicate through supported parent-school messages.
+Complaints — Raise or follow authorized complaint conversations.
+Account security — Manage supported security settings.
+Profile & photo — Update profile details and photo.
+
+SCHOOL OFFICE PORTAL (THE SEVENTH ROLE PORTAL)
+---------------------------------------------
+Open School Office from the homepage's portal card or sign-in selector. Enter
+the demo School Code shown in section 1 to verify the institution, then select
+the assigned department and role and sign in with that role account's email and
+the shared demo password. Each of the 70 catalogued department roles has its
+own fictional account; the generated email list is maintained in the School
+Office demo sign-in block in section 1.
+
+Each School Office role opens a separate workspace identified by its department
+and assigned role, with role-appropriate work areas and ready-to-start work-item
+templates. Staff can record and update work only in their assigned department;
+only the School Office Administrator can assign work to other staff or
+departments. These accounts use the School Office gateway, are not signed into
+the Teacher Portal, and are excluded from teacher rosters and teacher counts.
+The department templates cover administration/admissions and records; finance,
+procurement and stock; HR, leave, payroll and staff attendance; exams,
+assessments and timetables; library circulation and catalogue; lab safety,
+equipment and innovation; student guidance and learning support; transport and
+vehicle maintenance; hostel and health-service operations; campus security,
+visitors and facilities; food service and kitchen inventory; sports and
+activities; competitions, achievements and volunteers; IT support, data
+quality and website-content follow-up; and governance, audits and community
+work. Templates are task starters, not automatic school-record changes.
+Department work items have a title, details, priority, optional due date and
+planned/in-progress/done status. Members create/update permitted work in their
+department; the School Office Administrator can manage department queues and
+assign eligible staff. The workspace warns staff not to include passwords,
+bank credentials, medical records, counselling notes or other sensitive
+personal details in task notes.
+
+Each department portal has a different, department-specific workspace and
+purpose — they are not copies of one another. The School Office Administrator
+(administration) also has the Substitute Staff Coordinator duties. The
+Substitute Staff Coordinator role in Governance and Community has limited
+access: it may record substitute-cover teaching assignments only and cannot set
+class-teacher or subject ownership. That restriction is enforced on the server,
+not only in the interface. Department detail such as school registration
+details is maintained from the designated office portal and can be updated at
+any time. The shared department register lets staff raise cross-department
+requests; the receiving department can accept or reject an open request with a
+review note. The decision, reviewer and timestamp are recorded in the audit
+trail and are visible to both departments.
+
+Platform administrators can open School Office management from the Admin
+Portal sidebar or its Overview quick action. Select an approved school to set
+or rotate its School Code, enable departments, assign existing school accounts
+to roles, deactivate role assignments, and review access/code history. A
+School Code only identifies a school; staff must still authenticate with their
+individual account credentials. Admin Feature Control also controls School
+Office task access and the built-in features available to other login portals.
+
+School Office portal directory (administrator one-click access) — The Admin
+School Office console lists every department and every catalogued role with a
+plain-language description of what that portal is for, so the administrator
+knows which portal to open for which task. For any department the administrator
+can either:
+  - "Work here" — run that department's work directly from the Admin Portal
+    (the console jumps to the department's workspace for the selected school),
+    without signing in as an office account; or
+  - "Open preview" — sign in as the assigned School Office account to see the
+    exact portal that role sees, then use "Switch back" to return to the Admin
+    Portal.
+So the administrator can do any School Office login's work from one portal by
+selecting the school and the department in one click.
+
+PROJECT GUIDE PORTAL (SEPARATE, HIDDEN, NOT ONE OF THE SEVEN ROLE PORTALS)
+-----------------------------------------------------------------------
+Opened only from the Regional Office sign-in (type 6 in the invisible field
+below the password). See the dedicated block in section 1 for the full steps.
+Project description & profile — Edit the designation, school/organisation,
+project description and responsibilities text shown for the Project Guide in
+the public Leadership & Project Mentorship section. The displayed name stays
+administrator-controlled.
+Project photograph — Upload, replace or view the Project Guide's public
+photograph; stored outside the public web root and delivered by protected route.
+Review & check published pages — Follow the "x of 5 pages reviewed" progress
+summary and progress bar, filter with All pages / To check / Needs attention /
+Reviewed chips, open each of the five published pages, write a short note, then
+record "Mark reviewed" or "Needs attention". Each decision is saved with its
+exact time. "Clear decision" returns a page to the not-checked state and
+"Copy summary" copies the whole checklist as plain text for a report.
+Mentor observations — Add, edit and remove the guide's own private working notes
+about the project; they stay inside the portal and every change is logged.
+Project task planner — Maintain private tasks/milestones with status, priority
+and due dates. Filter the list, review overdue/completed items, and edit or
+delete the guide's own tasks. These records are separate from school assignments
+and cannot be used to change school accounts or records.
+Approved project settings — Read the profile visibility switch and last-updated
+time. These remain administrator-controlled.
+Activity log — Every sign-in, profile edit, photograph change, page-review
+decision, cleared decision and mentor-note change made from this portal is
+recorded with its date and time.
+
+4. CROSS-PORTAL FEATURES AND HOW DATA MOVES
+-------------------------------------------
+Accounts and permissions: users sign in with an assigned role. The server
+authenticates the account, checks the role and applicable school/class/region
+or parent-child relationship, then returns only authorized data. Hiding a
+navigation item is not the security boundary; server routes also check access.
+
+Teaching assignments: a principal creates class/section/subject assignments.
+These determine which classes and subjects a teacher can manage. A class
+teacher assignment grants the class-level workflow; subject teachers are
+limited to their assigned subjects/classes.
+
+Attendance and marks: teachers record attendance and marks for assigned
+classes. Students see their own records, parents see linked learners, and
+principals review school-level records. The roles do not share identical views.
+
+Learning resources and uploads: teachers share class resources and supported
+quizzes/videos. Students access resources available to their class. Uploads are
+kept outside the public web root and protected download routes check access.
+Current documented limits: 25 MB for ordinary learning files; video lessons
+up to 250 MB; notice media up to 60 MB; profile photos up to 8 MB. Registration
+evidence files are up to 10 MB each.
+
+Forms, notices, calendar and meetings: creators select a supported audience;
+the application saves submissions/events and returns them to permitted
+participants. Private video meetings require both participants online and
+camera/microphone permission.
+
+AI request flow: a signed-in user submits a request to a server endpoint. The
+server checks role policy, request limits and configured provider, prepares
+permitted context, calls the selected external provider, then returns the
+response. Prompts/context are sent to that provider for provider-backed
+features. AI can be wrong; review output. The AI does not automatically
+publish official marks, approve registrations, or make disciplinary decisions.
+
+Ask SchoolOS help assistant ("Nova"): the floating "Ask SchoolOS" helper in the
+bottom corner answers questions about the platform itself, not about school
+subjects. It is deliberately role-aware. The server builds each answer from one
+internal knowledge base (app/lib/schoolos-knowledge.ts) that tags every entry
+with the roles allowed to hear it, so the brief handed to the model contains
+only that account's own scope: a student is told about student tools and never
+about administrator screens, and a principal is never told about platform-wide
+administration. Public platform facts are the same for everyone (what SchoolOS
+is, the seven portals, how to sign in, school registration, the notice board and
+public forms, the founder and project guide, and the general AI approach).
+Hard limits are repeated to the model on every request, so the assistant will
+never reveal or guess a password, a one-time reset or activation link, a
+recovery code, an API key or a database path; will never describe or confirm a
+hidden entry route or repeat the secret phrase; will never share another
+person's records, marks, attendance or login activity; will never claim to have
+changed a record, approved a registration or sent a message; and will never
+invent a feature, price or policy. If a question falls outside the brief it says
+so and points to the school administrator. A signed-out visitor gets the public
+topic answers only, with no account or school data. "Send to admin for review"
+turns the question into a help request in Administrator > Help requests — the
+assistant itself never changes anything.
+
+Live-class attention monitoring: the teacher enables monitoring on a
+particular scheduled/live class. The student receives a monitoring notice and
+must grant camera permission where the feature requests it. Where supported,
+computer-vision analysis runs in the student's browser; only event metadata
+(not camera recordings or screenshots) is sent to the server. The teacher
+panel groups possible drowsiness/prolonged looking away, face unavailable or
+covered, and possible phone detections, with student name and timestamp.
+Cooldowns reduce repeated notifications. The teacher reviews an event; a
+detection is not proof of misconduct. Cross-origin Jitsi video frames may not
+be readable by the SchoolOS page, so attention analysis can depend on a
+separately accessible camera stream and available browser/model assets. Never
+promise that Jitsi's embedded stream is always accessible to computer vision.
+
+Interface language: the language selector is a personal choice, not a platform
+setting. The choice is kept in the visitor's own browser and its own cookie, so
+changing it changes only that person's view — it never changes the language for
+other users, other roles or the shared website content. The default is English,
+the home page always starts in English for a new visitor, and any text that has
+not been translated falls back to English rather than showing a blank.
+
+Portal identity and navigation: each of the seven portals (administrator,
+regional office, principal, teacher, student, parent, School Office) carries its own accent
+colour and header/sidebar treatment, so the signed-in role is obvious at a
+glance. The Overview of every portal opens with a compact identity banner in
+that role's accent — a tagline (for example "TEACH · TRACK · SUPPORT"), the
+portal name, a one-line description of what the workspace is for, and three
+focus chips — so each of the seven workspaces reads as its own place rather than
+the same screen in a different colour. Every navigation button in the portal
+sidebar is the same height, width, padding, icon slot and font size — including
+the AI & smart feature entries — and each one starts with a real icon rather
+than a stray arrow; a long entry name is shortened with an ellipsis instead of
+making one button larger than the others. Every feature-opening button on a
+homepage card (the "Enter as …" buttons and the "Explore … portal" buttons) also
+shares one pill shape and one height.
+
+Opened feature areas: every feature you open fills the full width of the portal
+content area — the strip of empty space that used to sit to the right of a
+feature panel is gone, and the panels are the same width as the top bar. Each
+feature header is underlined by a hairline with a short accent segment in that
+portal's own colour, so a wide panel still reads as one designed sheet, and long
+paragraphs keep a comfortable reading measure instead of stretching across the
+screen.
+
+Homepage layout: the seven role portals are shown as three comfortable cards per
+row instead of five cramped columns. Each card carries its own role
+accent on the top edge, a gradient icon tile in that accent, a soft corner glow,
+a small positional number, a clearly separated highlight line and an accent
+"Enter as …" pill; the "More than a notice board" tiles lift slightly on hover.
+All seven portal cards are also editable without touching code: in Administrator >
+Website Content & CMS > Live Web Editor, select the "Portal cards" section and
+rewrite each card's heading, description and highlight line (seven sets of
+fields). The role each card opens and its icon stay fixed, so an edit can never
+point a card at the wrong portal.
+
+Public notices: the homepage notice area lists the published notices as
+equal-height cards in a responsive grid with the publisher, title, body, date
+and any attachment shown on the card, plus a notice count and a refresh button.
+When nothing has been published yet, the area shows an explanatory empty state
+instead of a collapsed or broken-looking section.
+
+School Store ordering and fulfillment: the storefront uses the published
+catalogue and the payment methods enabled by the platform. A principal orders
+for their own school and can see only orders they personally placed for that
+school. Their order view shows line items, quantities, total, payment method
+and status, fulfillment status and the SchoolOS manager update; Refresh tracking
+reloads it. The principal cannot confirm, cancel or fulfill orders. The
+principal can access the school's reader/card controls for devices and RFID
+cards provisioned after an official manager confirms an attendance-reader
+order.
+
+Available checkout choices are cash at school, direct UPI (when a school UPI
+ID is configured), and Razorpay online checkout (when the administrator has
+configured and enabled the gateway). Razorpay may offer card, UPI,
+netbanking or wallet methods according to merchant account and gateway
+availability; BHIM, Paytm, PhonePe, Google Pay, Navi and other apps are not
+each separately integrated by SchoolOS. Direct UPI is a manual transfer and
+reference workflow, not automatic payment confirmation.
+
+`/storeweb` is operated by official SchoolOS store staff, not a school manager.
+Only a platform administrator can create this separate account from Admin >
+School Store > Official managers by entering a name, unique login email and
+store-only password (minimum 12 characters). The password is saved as a salted
+hash and cannot be recovered or viewed; the administrator can set a new one.
+Disabling an account or resetting its password revokes its active sessions.
+The official manager reviews and processes orders across schools, records
+fulfillment notes, and updates shared retail stock. This account cannot access
+school staff accounts, school settings or payment gateway credentials.
+
+Payment and order safeguards: cash-at-school orders remain pending until the
+official manager records cash as received. For direct UPI orders, the buyer
+submits a transaction reference and the manager must verify it before marking
+paid. Razorpay card/online payment status is set by server-side gateway
+signature verification; the manager cannot manually mark an unverified card
+payment as paid. Only unpaid COD orders without a submitted payment reference
+can be cancelled from `/storeweb`; paid orders cannot be cancelled there.
+Fulfillment follows the placed → confirmed → fulfilled flow, and unpaid online
+orders cannot be fulfilled. Gateway secrets and payment configuration remain
+administrator-only. The official manager also has a server-persisted packing
+checklist and shipment record. Each order line can be checked as packed; packing
+cannot be completed until every line is checked. The manager can record a
+carrier, tracking/LR number and dispatch note, then advance shipment tracking
+through packed, dispatched and delivered. Dispatch requires fulfillment and any
+required online payment confirmation. Principals see the shipment status,
+carrier, tracking number, dispatch/delivery times and manager update on their
+own order.
+
+The `/storeweb` operations hub provides 35+ working controls:
+  1. Six live summary cards for queued orders, payment review, dispatch readiness,
+     in-transit/delivered counts, verified paid order value and stock alerts.
+  2. Search across order number, school, buyer, role, item, payment method and
+     submitted payment reference.
+  3. Filter orders by order status and payment status.
+  4. Filter orders by cash, UPI or gateway payment method.
+  5. Restrict results to today, the last seven days or the last 30 days.
+  6. Sort newest-first, oldest-first or by order value.
+  7. Clear all order filters in one action.
+  8. Export the currently filtered orders as CSV.
+  9. Copy an order number or submitted payment reference.
+ 10. Review school, buyer, role, line items, quantities, totals and buyer notes.
+ 11. Record and edit an internal fulfillment note.
+ 12. Confirm eligible COD cash receipt.
+ 13. Verify a submitted direct-UPI reference.
+ 14. Confirm, fulfill or cancel only when the payment/order rules allow it.
+ 15. Use a server-saved per-item packing checklist.
+ 16. Prevent packing completion while any order line remains unchecked.
+ 17. Save courier/transport provider and a tracking or LR number.
+ 18. Save dispatch and handover notes.
+ 19. Advance shipment tracking from packed to dispatched to delivered.
+ 20. Require valid fulfillment/payment state before dispatch.
+ 21. Record dispatch and delivery timestamps for the principal's tracking view.
+ 22. Search shared retail stock by item name or category.
+ 23. Filter low stock and out-of-stock items separately.
+ 24. Apply one-unit stock increases/decreases or save an exact validated count.
+ 25. Export the visible inventory list as CSV.
+ 26. Refresh all order, shipment and inventory data from the server and show the
+     refresh time.
+ 27. Switch between six quick order queues: all, needs action, unpaid, awaiting
+     packing, in delivery and placed today.
+ 28. See each order's packed-line count and progress bar.
+ 29. Download a per-order packing list with school, buyer, item details and
+     packed state as CSV.
+ 30. Switch order cards into a compact view, or retain full item and shipment
+     controls in detailed view.
+ 31. Turn on optional one-minute refresh; it preserves unsaved manager notes,
+     inventory edits and shipment drafts.
+ 32. Set a personal low-stock threshold from 1 to 1,000 units; the preference
+     is saved in this browser and drives the alert cards and inventory filter.
+ 33. Filter inventory by individual category and sort by name, lowest stock or
+     highest stock.
+ 34. Export low-stock items or out-of-stock items separately.
+ 35. Adjust inventory by five units in one action, in addition to the one-unit
+     controls and exact stock entry.
+ 36. See the combined retail unit count across the loaded catalogue.
+ These are workflow controls, not integrations with courier networks: carrier
+ status is entered by the manager and is not automatically fetched from a
+ third-party transport API. Inter-school transfer automation is not included.
+
+5. SETUP-DEPENDENT FEATURES AND HONEST DEMO NOTES
+------------------------------------------------
+AI: an administrator must configure and enable a supported provider in
+Administrator > AI & API Management. Supported provider credentials are
+server-only. If no provider is configured, the app should report configuration
+is missing; do not present a canned answer as a live AI response.
+
+AI Website Manager: needs server access to the project files and configured AI
+support. Review its proposed diff/summary, backup and validation result before
+confirming a significant change. A deployed application without writable source
+files cannot apply code changes. Portal feature manager creates configured
+pages and is not a replacement for source-code editing.
+
+AI live-class attention: requires an enabled per-class teacher switch,
+student-facing notice/consent, camera access, supported browser/model assets,
+and an active class. The teacher's saved alert sounds are shared from the
+administrator manager. Verify each sound and notification in a real class
+before claiming that computer vision works on a particular Jitsi deployment.
+
+Jitsi/WebRTC: camera/microphone generally require HTTPS or localhost. Network
+firewalls can block peer media; the host may need TURN configuration via
+SCHOOL_OS_TURN_URLS and SCHOOL_OS_TURN_SHARED_SECRET. Use two participants and
+check the browser permission prompts.
+
+Administrator live face capture: needs camera permission, HTTPS or localhost,
+the bundled browser/face-model assets and a working server-side inference path.
+It is currently marked UNDER DEVELOPMENT from Administrator > Security Centre,
+so the sign-in screen shows the notice and OK-to-continue instead. While the
+camera is paused, say so plainly — do not present the paused check as a working
+face-recognition demo. What you can demonstrate honestly is the notice wording
+being edited live from Security Centre and the resulting sign-in attempt
+appearing in Admin Security & Login History.
+
+Database/Supabase: the project currently retains SQLite as its application
+database. Optional Supabase connection settings do not automatically migrate
+or delete SQLite data. Cloud integration is not complete until the environment
+is configured, versioned SQL migrations are applied, RLS/access policies are
+verified, and a safe test record is successfully written and read back.
+
+Email/observability/search integrations: configuring a provider connection or
+passing its connection test does not create every possible product workflow.
+For example, an integration test does not itself create a document indexing
+pipeline or automatically send every notice by email. Report only workflows
+that are present and verified.
+
+Android builds: signed APK generation requires a persistent Node.js host,
+public HTTPS URL, Java 21+, Android SDK 36+, generated Android/Gradle wrapper,
+and protected persistent release-keystore settings. The Android app display
+name is ANVIKSHA AI (SchoolOS-AI) Explorer. An administrator can upload a signed platform
+APK or create one with the server build service. After publication, visitors
+can directly download the latest APK from the homepage or `/explorer`; the
+page shows a not-yet-published message until a platform release exists.
+Administrators can separately queue a download announcement to every active
+account with a valid email address after reviewing the recipient count and
+confirming the send. Email provider acceptance is not proof of inbox delivery;
+review the job status and Email Centre audit log. School-specific builds are
+not exposed on the public page. Students, parents, teachers and staff can use
+the mobile-ready web app at `/?source=mobile` even before the APK is published.
+The Android wrapper opens the same SchoolOS web app and uses the same
+server/database; it is not an offline database. A local localhost URL cannot be
+shared to a phone. An APK has not been built or published just by updating this
+guide; confirm a successful upload/build in Administrator > Mobile App Links
+and test the public download on a separate Android device.
+
+6. JUDGE QUESTIONS AND ANSWERS
+------------------------------
+Q: What problem does SchoolOS solve?
+A: It brings role-appropriate learning, attendance, results, assignments,
+   notices, calendars and family/school communication into a single portal.
+
+Q: What does AI do here?
+A: Configured AI tools can tutor, summarize, draft notes/quizzes/timetables and
+   offer role-aware guidance. People review results; AI does not take official
+   school actions by itself.
+
+Q: Does AI make decisions about a student's conduct or authenticity of school
+   documents?
+A: No. Live-class detections are possible events requiring teacher review.
+   Document analysis can flag a possible concern, but staff must compare source
+   evidence and verify independently; the system cannot prove originality.
+
+Q: Is AI guaranteed to be correct?
+A: No. Generative output can be wrong. Check school facts and educational
+   content with official records or a teacher.
+
+Q: Does AI read every school document?
+A: Not by default. Some prompts use limited role-authorized context. A full
+   document extraction, permission-aware ingestion, search and cited retrieval
+   pipeline should not be claimed unless it is implemented and verified.
+
+Q: Does connecting an external service mean it is used throughout the app?
+A: No. A connection test verifies a specific API interaction. Separate
+   product workflows may still need implementation and testing.
+
+Q: Can the "Ask SchoolOS" assistant be tricked into revealing a password or
+   telling a student about administrator screens?
+A: No, by design. Its knowledge base tags every entry with the roles allowed to
+   hear it, and only that role's slice is sent to the model, so a student is
+   never given administrator or other people's information. Hard limits are
+   repeated on every request: it never gives or guesses a password, reset link,
+   recovery code, API key or database path; never reveals a hidden entry route;
+   never shares another person's records; never claims to have changed
+   anything; and never invents a feature, price or policy. Out-of-scope
+   questions are declined and passed to the school administrator.
+
+Q: How does a live class work?
+A: Teacher and students join from their browsers. Live audio/video uses WebRTC
+   and requires both participants online, permissions and a network that allows
+   media traffic. Restrictive networks may require TURN relay configuration.
+
+Q: What does the School Digital Twin mean?
+A: Where presented, it is an aggregate summary of available school data such
+   as enrollment, attendance, marks or assignments. It is not a 3D campus or
+   sensor-connected simulation.
+
+Q: What database is used?
+A: The existing application uses server-side SQLite by default. Optional
+   Supabase work does not mean data has moved to the cloud. A cloud migration
+   must be performed deliberately, with backups and verified migrations.
+
+Q: Who manages `/storeweb`, and what can a principal see?
+A: `/storeweb` is restricted to separate official SchoolOS store-manager
+   accounts created by the platform administrator; school principals cannot
+   create or use those accounts. The official manager handles cross-school
+   order fulfillment and retail stock. A principal can place orders for their
+   school and see their own order's items, payment details and current
+   fulfillment status in School Store > My school orders. Principals cannot
+   fulfill orders or see another principal's orders.
+
+Q: Can an administrator use Google Authenticator on two phones?
+A: Yes. In Admin > Security Centre, start Authenticator app setup and scan the
+   same QR code on both phones before confirming enrollment with a current
+   six-digit code. Either phone can then provide the 30-second sign-in code.
+   Keep both devices and the setup key secure; replacing/removing the
+   authenticator invalidates the previous setup.
+
+Q: What learning support is available for CWSN learners?
+A: Student learning-access aids include display/text scaling, font and spacing
+   choices, contrast/dark/grayscale modes, clearer focus and links, reduced
+   motion, a simplified layout, reading ruler and browser text-to-speech. A
+   caption-availability control and keyboard tips are also present. These
+   optional aids are not a complete screen reader or live caption service,
+   and do not replace individualized accommodations; support varies by device
+   and browser.
+
+Q: Who controls school logos and school portal appearance?
+A: A principal can manage branding and appearance for their own school. The
+   logo and school-scoped theme apply to that school's teacher, student and
+   parent experience. A platform administrator can manage school branding
+   across approved schools and controls the platform-wide appearance.
+
+Q: What happens to uploaded files?
+A: They are stored on the server outside the public web root and are delivered
+   through protected routes where applicable. The host operator must protect
+   storage and backups.
+
+Q: Why does the administrator sign-in show an "under development" message?
+A: The live face-capture check has a known problem that is being fixed, so the
+   administrator paused it from Security Centre. The sign-in still requires the
+   password and every other enabled factor; the notice's OK button only finishes
+   an already-verified sign-in. Each attempt is still logged with its date, time,
+   status and method in Admin Security & Login History, and the alert email is
+   still sent. The wording of that notice is itself editable by the
+   administrator, and the check is switched back on with one setting.
+
+Q: Does the language selector change the whole website for everybody?
+A: No. The chosen language is stored in the individual visitor's browser and its
+   own cookie, so it affects only that person. Other users, other roles and the
+   shared website content keep their own language, the default is English, and
+   untranslated text falls back to English.
+
+Q: Are the role portals identical?
+A: They share the same layout system but each of the seven portals has its own
+   accent colour and header/sidebar treatment, its own navigation entries and
+   its own access scope, so a principal, teacher, student, parent and regional
+   officer never see the same workspace.
+
+Q: How are passwords and sessions handled?
+A: Passwords are stored as scrypt hashes with salts. Sessions use an HttpOnly,
+   SameSite cookie and the server stores a token hash. Production requires
+   HTTPS and secure host configuration. No claim here replaces a security audit.
+
+Q: What is not complete?
+A: Anything explicitly marked setup-dependent above requires its provider,
+   permissions, host tooling or live workflow test. The app should be judged on
+   what can be demonstrated in this build, not on a roadmap or label alone.
+
+7. PRIVACY, SECURITY AND RESET NOTES
+------------------------------------
+  - Use fictional demo records only. Never show real learner names, marks,
+    contact information, health information or disciplinary information.
+  - Do not expose passwords, API keys, encryption keys, signing keys or the
+    server environment file during a presentation.
+  - Do not claim a model detection is proof, a forecast is certain, or AI output
+    is an official school decision.
+  - Production needs HTTPS, protected server storage, backups, updates,
+    monitoring and independent security testing.
+  - Uploaded student camera frames are not intended to be saved as recordings
+    or screenshots by the attention feature; event metadata is sent for the
+    teacher's review.
+
+DEMO RESET (DESTRUCTIVE)
+------------------------
+  npm run demo:reset
+This replaces fictional school, principal, teacher, student, parent, attendance,
+materials, notices and related demo records. Existing administrator accounts
+and non-AI website settings are preserved according to the reset script. It
+generates a new shared demo password and updates this combined guide. Do not run
+this against a database containing real or valuable records. Back up first.
+
+Use only fictional demo accounts and data on a public demo server.
+
+8. ADDITIVE JUDGE SHOWCASE RECORDS
+----------------------------------
+Prepare the showcase database with:
+  npm run demo:showcase
+This inserts 36 fictional, visibly marked workspace records and acknowledgement
+examples into SchoolOS Demo Academy. Re-running it does not duplicate or alter
+existing records. It does not reset accounts, passwords, school records or
+settings. Do not run it against a database containing real school data.
+
+Use the Administrator > AI & Smart Features dashboard to open each module:
+  1. SchoolOS Command Centre — show the school overview and ask a school-level
+     question if an AI provider is configured. Do not describe an unconfigured
+     provider as live.
+  2. Exam Readiness Predictor — open a demo student record and show the
+     recorded assessment/quiz evidence. Explain that results are advisory.
+  3. Student Achievement Passport — compare a verified sample with a pending
+     achievement; use staff review/correction controls only in the demo.
+  4. Adaptive Worksheet Studio — show the published practice worksheets and
+     draft. These seeded examples are sample content, not AI-generated output.
+  5. School Knowledge Brain — search existing demo notices and class resources
+     for "science" or "fractions"; open the returned source record.
+  6. Smart Timetable Optimizer — compare pending proposals with the approved
+     sample slot. Explain that room availability is entered, not independently
+     verified.
+  7. School Request and Approval Workflow — review open, approved and declined
+     fictional requests; show a review note and status.
+  8. AI Lost-and-Found — compare the fictional notebook or bottle reports.
+     Similar descriptions suggest a match; staff must confirm identity.
+  9. Smart School Resource Manager — show item quantities and allocations.
+     Demonstrate a checkout/return only if you are comfortable changing the
+     demo record during the presentation.
+ 10. Project Lab and Research Journal — open the energy-use or water-
+     conservation project and its dated journal notes.
+ 11. Emergency Communication Mode — compare the published in-app safety
+     reminder and a draft. No SMS, email, push notification or phone delivery
+     is simulated.
+ 12. Parent Communication Translator — select "Load fictional demo message",
+     choose a target language and request a translation only if a provider is
+     configured. The button fills sample wording; it does not fake a result or
+     send the message.
+ 13. Intelligent Study Recovery Planner — review the fictional subject plans
+     alongside recorded evidence. Plans are guidance, not diagnoses or
+     guaranteed outcomes.
+ 14. Green Campus Intelligence — compare water, electricity, waste and
+     greenery examples. These are sample/manual observations, not live sensor
+     readings.
+ 15. SchoolOS Trust and Security Centre — show role counts, provider
+     configuration status, data-handling notes and the seeded workspace audit
+     events. Status does not imply provider reachability.
+
+The reset seed also provides demo accounts for the existing Student, Parent,
+Teacher, Principal and Regional Office portals, class resources and quizzes,
+marks, attendance, notices, assignments, meetings and live-class examples.
+Use the relevant portal account to show its scoped view; never use real learner
+data in the presentation. For live AI, email, external delivery or two-person
+live classes, configure and test the required provider, service and permissions
+before the judge session. If setup is unavailable, show the relevant status
+and explain the limitation instead of presenting a fabricated success.
+
+In addition, the demo reset (`npm run demo:reset`) now seeds judge showcase
+records across more portals so each workspace looks populated without running
+the separate additive showcase command first:
+  - School timetable — five lessons including two substitute-cover periods
+    (Class 9 and Class 11), alongside normal Class 10 / Class 9 periods.
+  - School calendar — three events (Term 1 unit tests, a holiday, the Annual
+    Sports Meet).
+  - Study notes — two Class 10 revision notes (Mathematics, Science).
+  - Leave requests — one approved and one pending learner leave request.
+  - Support desk — two school support tickets (one pending, one resolved).
+  - School Office work items — three department tasks in planned / in-progress
+    or done states, including substitute-cover coordination.
+  - School workspace feed — four records (an achievement, a resource, a
+    lost-and-found notice and an announcement) with matching audit events.
+These use stable ids, so re-running the demo reset does not duplicate them.
+

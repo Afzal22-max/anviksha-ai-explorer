@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name">Anviksha AI</string>
+    <string name="platform_full_title">ANVIKSHA AI (SchoolOS-AI)</string>
+    <string name="platform_tagline">LEARN WITH AI &amp; CONFIDENCE</string>
+    <string name="hero_title">A brighter way to learn, together.</string>
+    <string name="hero_subtitle">One connected space for students, teachers, families and school leaders.</string>
+    <string name="default_server_url">https://anviksha-ai.tail9743c3.ts.net/</string>
+    <string name="nav_explore">Explore</string>
+    <string name="nav_portals">Portals</string>
+    <string name="nav_notices">Notices</string>
+    <string name="nav_store">Store</string>
+    <string name="nav_more">More</string>
+    <string name="action_enter_portal">Enter your portal</string>
+    <string name="action_register_school">Register a school</string>
+    <string name="action_sign_in">Sign in</string>
+    <string name="action_open_web">Open live web</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="cd_app_logo">Anviksha AI logo</string>
+    <string name="cd_refresh_notices">Refresh notice board</string>
+    <string name="cd_open_in_browser">Open in external browser</string>
+    <string name="cd_navigate_back">Navigate back</string>
+    <string name="cd_web_back">Web page back</string>
+    <string name="cd_web_forward">Web page forward</string>
+    <string name="cd_web_reload">Reload web page</string>
+    <string name="admin_portal_note">Platform administration, Feature Control, School Office codes, and CMS edits are managed on the existing web Admin Portal.</string>
+</resources>

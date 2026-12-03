@@ -1,0 +1,6 @@
+{
+  "name": "Anviksha AI Explorer",
+  "description": "Android Explorer for ANVIKSHA AI (SchoolOS-AI) connected to https://anviksha-ai.tail9743c3.ts.net/ for live school notices, all seven role portals, school store, onboarding, and resources.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
